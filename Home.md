@@ -70,7 +70,7 @@ uint64_t proc_of_processid(pid_t pid) {
 So that worked :), now lets get on to the second issue.
 ucred. The `ucred struct` is where a few important things are that we need, for example, part of the actual root patch
 ```
-wk32(ucred_addr + 0x18, 0); // 0x30 ucred::cr_uid
+wk32(ucred_addr + 0x18, 0); // 0x18 ucred::cr_uid
 ```
 The `ucred struct` offset used to be `0x100` for as long as I can remember, but that all changed in iOS 14.
 I took a look at the XNU [source](https://opensource.apple.com/source/xnu/xnu-7195.50.7.100.1/bsd/sys/ucred.h.auto.html), the structure look identical, but the `kernel read 64` said otherwise, so I, yet again, through the kernel into IDA, lets see what I could find.
