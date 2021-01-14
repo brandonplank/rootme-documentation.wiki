@@ -48,7 +48,7 @@ Well, you see, Jake James had created this project originally(closed source), an
 You see, most research on the kernel is pretty difficult unfortunately, so I turned to some friends for help, well, that didn't work out. So I switched to plan B, trying it on my own.
 
 Issue #1, `patchfinding`
-Issue #2, `cr_label`
+Issue #2, `ucred`
 
 So the issue was that we needed a way to get the applications `proc struct` in the kernel. That can be done 2 ways, 1, Find `allproc`(Last process in the kernel) or, 2, the `kernproc`(The kernels process structure). Unfortunately I faced a problem with the `allproc` method in iOS 14, so I ended up using kernproc. So this is what my process finder ended up looking like.
 
@@ -67,9 +67,17 @@ uint64_t proc_of_processid(pid_t pid) {
 }
 ```
 
-So that worked :)
+So that worked :), now lets get on to the second issue.
+ucred. The `ucred struct` is where a few important things are that we need, for example, part of the actual root patch
+```
+wk32(ucred_addr + 0x18, 0); // 0x30 ucred::cr_uid
+```
+The `ucred struct` offset used to be `0x100` for as long as I can remember, but that all changed in iOS 14.
+I took a look at the XNU [source](https://opensource.apple.com/source/xnu/xnu-7195.50.7.100.1/bsd/sys/ucred.h.auto.html), the structure look identical, but the `kernel read 64` said otherwise, so I, yet again, through the kernel into IDA, lets see what I could find.
 
-(More feats coming soon)
+
+![IDA picture](https://raw.githubusercontent.com/brandonplank/rootme-documentation/main/ucred.png)
+And there it is! Our actual `ucred` offset for iOS 14! `0xF0`
 
 ### Support?
 * iOS 12 - 14ish
