@@ -1,6 +1,6 @@
 # Welcome to the rootme-documentation wiki!
 
-So, what is rootme? Rootme is a **Command line tool** that allows a app run by Xcode to gain **root** `uid 0 + gid 0`, and **unsandbox** status via the `struct ucred->cr_label` being nulled by `kernel write`.
+So, what is rootme? Rootme is a **Command line tool** that allows a app run by Xcode to gain **root** `uid 0 + gid 0`, and **unsandbox** status via the `struct ucred->cr_label` being nulled by a `kernel write`.
 
 ### Installation
 Add my Cydia [repo](https://repo.brandonplank.org) and the package should be called `rootme`, just install it, and it should add the main binary to `/usr/bin/rootme` with proper entitlements.
@@ -74,6 +74,9 @@ So that worked :)
 ### Support?
 * iOS 12 - 14ish
 
+### What's next?
+- kexecute, so we can modify the app's entitlements so it can have `task-for-pid-allow`
+
 Notes:
 - rootme will give your app root permissions on uid and gid
 - rootme will fully unsandbox your app
@@ -81,6 +84,10 @@ Notes:
 - if you find any bugs tell me
 - Will not open-source because it'll be easy for people to manipulate it, besides, you can re make it like i did lol.
 - Credits to: Jake James, 0x7ff.
+
+Resources:
+- rootlessJB3 [write-up](https://github.com/jakeajames/rootlessJB3/blob/master/writeup.pdf)
+- xerub's [patchfinder64](https://github.com/xerub/patchfinder64)
 
 
 
