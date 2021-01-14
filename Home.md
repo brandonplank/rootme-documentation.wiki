@@ -93,6 +93,7 @@ Notes:
 - if you find any bugs tell me
 - Will not open-source because it'll be easy for people to manipulate it, besides, you can re make it like i did lol.
 - Credits to: Jake James, xerub, 0x7ff.
+- Some pointers: Raz Mashat
 
 Resources:
 - rootlessJB3 [write-up](https://github.com/jakeajames/rootlessJB3/blob/master/writeup.pdf)
