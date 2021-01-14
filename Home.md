@@ -77,6 +77,7 @@ I took a look at the XNU [source](https://opensource.apple.com/source/xnu/xnu-71
 
 
 ![IDA picture](https://raw.githubusercontent.com/brandonplank/rootme-documentation/main/ucred.png)
+
 And there it is! Our actual `ucred` offset for iOS 14! `0xF0`
 
 ### Support?
