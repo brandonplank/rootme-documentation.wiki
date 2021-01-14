@@ -92,7 +92,7 @@ Notes:
 - killing an app using the stop button on Xcode doesn't seem to work but you can kill it from the app switcher yourself
 - if you find any bugs tell me
 - Will not open-source because it'll be easy for people to manipulate it, besides, you can re make it like i did lol.
-- Credits to: Jake James, 0x7ff.
+- Credits to: Jake James, xerub, 0x7ff.
 
 Resources:
 - rootlessJB3 [write-up](https://github.com/jakeajames/rootlessJB3/blob/master/writeup.pdf)
