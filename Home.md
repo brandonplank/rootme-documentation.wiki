@@ -87,6 +87,12 @@ And there it is! Our actual `ucred` offset for iOS 14! `0xF0`
 ### What's next?
 - kexecute, so we can modify the app's entitlements so it can have `task-for-pid-allow`
 
+### In action
+
+This is something like what you should see.
+
+![rootme output](https://raw.githubusercontent.com/brandonplank/rootme-documentation/main/yeet.png)
+
 Notes:
 - rootme will give your app root permissions on uid and gid
 - rootme will fully unsandbox your app
