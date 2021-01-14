@@ -1,4 +1,5 @@
 # Welcome to the rootme-documentation wiki!
+First off, wrote this at 1am so yeah, expect grammer mistakes.
 
 So, what is rootme? Rootme is a **Command line tool** that allows a app run by Xcode to gain **root** `uid 0 + gid 0`, and **unsandbox** status via the `struct ucred->cr_label` being nulled by a `kernel write`.
 
