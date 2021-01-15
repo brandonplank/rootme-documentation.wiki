@@ -1,7 +1,7 @@
 # Welcome to the rootme-documentation wiki!
 First off, wrote this at 1am so yeah, expect grammer mistakes.
 
-So, what is rootme? Rootme is a **Command line tool** that allows a app run by Xcode to gain **root** `uid 0 + gid 0`, and **unsandbox** status via the `struct ucred->cr_label` being nulled by a `kernel write`.
+So, what is rootme? Rootme is a **Command line tool** that allows a app run by Xcode to gain **root** `uid 0 + gid 0`, and **unsandbox** status via the `struct ucred->cr_label->sandbox` being nulled by a `kwrite`.
 
 ### Installation
 Add my Cydia [repo](https://repo.brandonplank.org) and the package should be called `rootme`, just install it, and it should add the main binary to `/usr/bin/rootme` with proper entitlements.
