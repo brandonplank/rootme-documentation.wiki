@@ -81,6 +81,11 @@ I took a look at the XNU [source](https://opensource.apple.com/source/xnu/xnu-71
 
 And there it is! Our actual `ucred` offset for iOS 14! `0xF0`
 
+kexecute(coming soon)
+zone_map(coming soon)
+osunserializexml(coming soon)
+patchEntitlements(coming soon)
+
 ### Support?
 * iOS 12 - 14ish
 
