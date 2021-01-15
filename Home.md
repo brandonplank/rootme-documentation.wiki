@@ -15,12 +15,12 @@ Now, after this, we need to setup some code in our app along with some dependenc
 - Grab rocketbootstrap [headers](https://github.com/rpetrich/RocketBootstrap/tree/master)
 - Take any xcode project and link it with librocketbootstrap.dylib (Take this from your device, it's on /usr/lib))
 - Include "rocketbootstrap.h" and "LightMessaging.h" on your main.m file
-```
+```c
 #include "rocketbootstrap.h"
 #include "LightMessaging.h"
 ```
 - Add this code on it:
-    ```
+    ```c
     LMConnection connection = {
         MACH_PORT_NULL,
         "org.brandonplank.rootme"
@@ -53,7 +53,7 @@ Issue #2, `ucred`
 
 So the issue was that we needed a way to get the applications `proc struct` in the kernel. That can be done 2 ways, 1, Find `allproc`(Last process in the kernel) or, 2, the `kernproc`(The kernels process structure). Unfortunately I faced a problem with the `allproc` method in iOS 14, so I ended up using kernproc. So this is what my process finder ended up looking like.
 
-```
+```c
 uint64_t proc_of_processid(pid_t pid) {
     uint64_t proc = rk64(kernel_proc); // Use the kernel proc and walk up :)
     uint64_t pd;
@@ -70,7 +70,7 @@ uint64_t proc_of_processid(pid_t pid) {
 
 So that worked :), now lets get on to the second issue.
 ucred. The `ucred struct` is where a few important things are that we need, for example, part of the actual root patch
-```
+```c
 wk32(ucred_addr + 0x18, 0); // 0x18 ucred::cr_uid
 ```
 The `ucred struct` offset used to be `0x100` for as long as I can remember, but that all changed in iOS 14.
